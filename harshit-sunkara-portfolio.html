@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Harshit Sunkara — Salesforce Platform Specialist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0a1120;
+    --panel:#0f1b30;
+    --panel-2:#122140;
+    --grid:#1c2d4d;
+    --grid-soft:#16233f;
+    --cyan:#5eead4;
+    --cyan-dim:#2f6b63;
+    --amber:#f5a623;
+    --text:#e7ecf3;
+    --text-dim:#8ea0bd;
+    --text-faint:#5c6e8c;
+    --line:#26385e;
+    --radius:2px;
+    --display:'Space Grotesk', sans-serif;
+    --body:'Inter', sans-serif;
+    --mono:'IBM Plex Mono', monospace;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ink);
+    color:var(--text);
+    font-family:var(--body);
+    line-height:1.6;
+    background-image:
+      linear-gradient(var(--grid-soft) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-soft) 1px, transparent 1px);
+    background-size:48px 48px;
+    background-position:-1px -1px;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important;}
+  }
+  a{color:inherit;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 32px;}
+  ::selection{background:var(--cyan); color:var(--ink);}
+
+  /* focus states */
+  a:focus-visible, button:focus-visible, .tab:focus-visible{
+    outline:2px solid var(--cyan); outline-offset:3px;
+  }
+
+  /* ---------- NAV ---------- */
+  header.nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(10,17,32,0.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 32px;
+    max-width:1180px; margin:0 auto;
+  }
+  .nav-mark{
+    font-family:var(--mono); font-size:13px; letter-spacing:0.06em;
+    color:var(--cyan); display:flex; align-items:center; gap:8px;
+  }
+  .nav-mark .dot{width:6px; height:6px; background:var(--cyan); border-radius:50%; display:inline-block; box-shadow:0 0 8px var(--cyan);}
+  .nav-links{display:flex; gap:28px; list-style:none; font-family:var(--mono); font-size:12px; letter-spacing:0.05em; text-transform:uppercase;}
+  .nav-links a{color:var(--text-dim); text-decoration:none; transition:color .2s;}
+  .nav-links a:hover{color:var(--cyan);}
+  .nav-cta{
+    font-family:var(--mono); font-size:12px; letter-spacing:0.04em;
+    color:var(--ink); background:var(--cyan); padding:8px 16px;
+    text-decoration:none; border-radius:var(--radius); font-weight:600;
+    white-space:nowrap;
+  }
+  @media(max-width:760px){ .nav-links{display:none;} }
+
+  /* ---------- HERO ---------- */
+  .hero{padding:88px 0 60px; position:relative; overflow:hidden;}
+  .hero-grid{display:grid; grid-template-columns:1.1fr 0.9fr; gap:56px; align-items:center;}
+  @media(max-width:900px){ .hero-grid{grid-template-columns:1fr;} }
+
+  .eyebrow{
+    font-family:var(--mono); font-size:12px; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--amber); display:flex; align-items:center; gap:10px; margin-bottom:20px;
+  }
+  .eyebrow::before{content:''; width:22px; height:1px; background:var(--amber);}
+
+  h1.name{
+    font-family:var(--display); font-weight:700;
+    font-size:clamp(38px, 5.2vw, 64px);
+    line-height:1.03; letter-spacing:-0.01em;
+    margin-bottom:18px;
+  }
+  h1.name span{color:var(--cyan);}
+
+  .role-line{
+    font-family:var(--mono); font-size:15px; color:var(--text-dim);
+    margin-bottom:26px; letter-spacing:0.01em;
+  }
+  .role-line .sep{color:var(--text-faint); margin:0 8px;}
+
+  .bio{max-width:52ch; color:var(--text-dim); font-size:16px; margin-bottom:32px;}
+  .bio strong{color:var(--text); font-weight:600;}
+
+  .hero-actions{display:flex; gap:14px; flex-wrap:wrap;}
+  .btn{
+    font-family:var(--mono); font-size:13px; letter-spacing:0.03em;
+    padding:12px 22px; border-radius:var(--radius); text-decoration:none;
+    display:inline-flex; align-items:center; gap:8px; transition:all .2s;
+  }
+  .btn-primary{background:var(--cyan); color:var(--ink); font-weight:600;}
+  .btn-primary:hover{background:#84f2e0; transform:translateY(-1px);}
+  .btn-ghost{border:1px solid var(--line); color:var(--text);}
+  .btn-ghost:hover{border-color:var(--cyan); color:var(--cyan);}
+
+  .hero-stats{display:flex; gap:32px; margin-top:44px;}
+  .stat-num{font-family:var(--display); font-size:30px; font-weight:700; color:var(--cyan);}
+  .stat-label{font-family:var(--mono); font-size:11px; color:var(--text-faint); text-transform:uppercase; letter-spacing:0.06em;}
+
+  /* schema diagram signature element */
+  .schema{position:relative; height:440px;}
+  .schema svg{width:100%; height:100%;}
+  .schema-node-label{font-family:var(--mono); font-size:11px; fill:var(--text-dim); letter-spacing:0.03em;}
+  .schema-hub-label{font-family:var(--display); font-size:14px; fill:var(--text); font-weight:600;}
+  .node-glow{filter:drop-shadow(0 0 6px rgba(94,234,212,0.55));}
+  .schema-line{stroke:var(--line); stroke-width:1.4; fill:none;}
+  .schema-line-active{stroke:var(--cyan-dim); stroke-width:1.4; fill:none; stroke-dasharray:4 4; animation:dash 22s linear infinite;}
+  @keyframes dash{to{stroke-dashoffset:-400;}}
+  .pulse{animation:pulse 3.4s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{opacity:1;} 50%{opacity:0.45;}}
+
+  /* ---------- SECTION HEADER ---------- */
+  .section{padding:96px 0;}
+  .section-alt{background:linear-gradient(180deg, transparent, rgba(18,33,64,0.35), transparent);}
+  .sec-head{display:flex; align-items:baseline; justify-content:space-between; margin-bottom:48px; gap:24px; flex-wrap:wrap;}
+  .sec-tag{font-family:var(--mono); font-size:12px; color:var(--amber); letter-spacing:0.12em; text-transform:uppercase; margin-bottom:10px; display:block;}
+  h2.sec-title{font-family:var(--display); font-size:clamp(26px,3.4vw,38px); font-weight:600; letter-spacing:-0.01em;}
+  .sec-sub{color:var(--text-dim); font-size:14px; max-width:36ch; font-family:var(--mono);}
+
+  /* ---------- ROLE TABS ---------- */
+  .tabs{display:flex; gap:2px; margin-bottom:0; border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; width:fit-content;}
+  .tab{
+    font-family:var(--mono); font-size:13px; letter-spacing:0.03em;
+    padding:12px 22px; background:var(--panel); color:var(--text-dim);
+    border:none; cursor:pointer; transition:all .2s; border-right:1px solid var(--line);
+  }
+  .tab:last-child{border-right:none;}
+  .tab.active{background:var(--cyan); color:var(--ink); font-weight:600;}
+  .tab:not(.active):hover{color:var(--text); background:var(--panel-2);}
+
+  .role-panel{
+    margin-top:36px;
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:40px;
+    display:none;
+    position:relative;
+  }
+  .role-panel.active{display:block; animation:fadein .35s ease;}
+  @keyframes fadein{from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);}}
+  .role-panel::before{
+    content:attr(data-schema); position:absolute; top:20px; right:28px;
+    font-family:var(--mono); font-size:11px; color:var(--text-faint); letter-spacing:0.05em;
+  }
+  .role-panel h3{font-family:var(--display); font-size:22px; margin-bottom:6px; color:var(--cyan);}
+  .role-panel .role-sub{font-family:var(--mono); font-size:12px; color:var(--text-faint); margin-bottom:24px; text-transform:uppercase; letter-spacing:0.05em;}
+  .role-list{list-style:none; display:grid; grid-template-columns:1fr 1fr; gap:14px 32px;}
+  @media(max-width:700px){.role-list{grid-template-columns:1fr;}}
+  .role-list li{
+    font-size:14.5px; color:var(--text-dim); padding-left:20px; position:relative;
+  }
+  .role-list li::before{
+    content:''; position:absolute; left:0; top:8px; width:8px; height:1px; background:var(--cyan);
+  }
+  .role-list li strong{color:var(--text); font-weight:600;}
+
+  /* ---------- EXPERIENCE TIMELINE ---------- */
+  .timeline{position:relative; padding-left:40px; border-left:1px solid var(--line);}
+  .tl-item{position:relative; padding-bottom:64px;}
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-dot{
+    position:absolute; left:-46px; top:4px; width:11px; height:11px; border-radius:50%;
+    background:var(--ink); border:2px solid var(--cyan); box-shadow:0 0 0 4px var(--ink);
+  }
+  .tl-date{font-family:var(--mono); font-size:12px; color:var(--amber); letter-spacing:0.05em; margin-bottom:8px;}
+  .tl-role{font-family:var(--display); font-size:22px; font-weight:600; margin-bottom:4px;}
+  .tl-org{font-family:var(--mono); font-size:13px; color:var(--text-dim); margin-bottom:6px;}
+  .tl-clients{font-size:13px; color:var(--text-faint); margin-bottom:20px; font-style:italic;}
+  .tl-body{color:var(--text-dim); font-size:14.5px; columns:2; column-gap:32px; max-width:820px;}
+  @media(max-width:760px){.tl-body{columns:1;}}
+  .tl-body ul{list-style:none; margin-bottom:0;}
+  .tl-body li{position:relative; padding-left:16px; margin-bottom:10px; break-inside:avoid;}
+  .tl-body li::before{content:'▸'; position:absolute; left:0; color:var(--cyan-dim); font-size:11px; top:2px;}
+
+  /* ---------- CERTIFICATIONS ---------- */
+  .cert-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:14px;}
+  .cert{
+    background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+    padding:18px 20px; position:relative; transition:border-color .2s, transform .2s;
+  }
+  .cert:hover{border-color:var(--cyan-dim); transform:translateY(-2px);}
+  .cert-name{font-size:14px; font-weight:600; color:var(--text); margin-bottom:6px; line-height:1.35;}
+  .cert-id{font-family:var(--mono); font-size:11px; color:var(--text-faint); letter-spacing:0.02em;}
+  .cert-id::before{content:'ID · ';color:var(--cyan-dim);}
+  .cert-tick{position:absolute; top:16px; right:16px; width:6px; height:6px; border-radius:50%; background:var(--amber);}
+
+  /* ---------- SKILLS ---------- */
+  .skill-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:1px; background:var(--line); border:1px solid var(--line);}
+  @media(max-width:760px){.skill-grid{grid-template-columns:1fr;}}
+  .skill-row{background:var(--panel); padding:24px 28px;}
+  .skill-cat{font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:0.08em; color:var(--cyan); margin-bottom:10px;}
+  .skill-tools{color:var(--text-dim); font-size:14px;}
+
+  /* ---------- CONTACT / FOOTER ---------- */
+  .contact{
+    padding:100px 0 60px; text-align:center;
+  }
+  .contact h2{font-family:var(--display); font-size:clamp(30px,5vw,52px); font-weight:700; margin-bottom:20px; letter-spacing:-0.01em;}
+  .contact p{color:var(--text-dim); max-width:44ch; margin:0 auto 36px; font-size:15px;}
+  .contact-links{display:flex; gap:16px; justify-content:center; flex-wrap:wrap;}
+  footer{
+    border-top:1px solid var(--line); padding:28px 0; text-align:center;
+    font-family:var(--mono); font-size:12px; color:var(--text-faint);
+  }
+
+  .reveal{opacity:0; transform:translateY(16px); transition:opacity .6s ease, transform .6s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <div class="nav-mark"><span class="dot"></span>H. SUNKARA — SALESFORCE PLATFORM</div>
+    <ul class="nav-links">
+      <li><a href="#practice">Practice</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#certifications">Certifications</a></li>
+      <li><a href="#skills">Skills</a></li>
+    </ul>
+    <a class="nav-cta" href="mailto:harshitsunkara@gmail.com">Get in touch</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Salesforce Platform Specialist</span>
+      <h1 class="name">Harshit <span>Sunkara</span></h1>
+      <div class="role-line">Business Analyst<span class="sep">/</span>QA Lead<span class="sep">/</span>Salesforce Admin</div>
+      <p class="bio">
+        Ten years inside enterprise Salesforce orgs — <strong>configuring, testing, and governing</strong> the same platform
+        from three different seats. I gather the requirement, build the automation, and verify it before it ships, so
+        the org stays scalable, secure, and cost-effective across Sales Cloud, Service Cloud, Data Cloud, and CPQ.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#experience">View experience</a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/harshit-sunkara-1b949a140/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="stat-num">10</div>
+          <div class="stat-label">Years in Salesforce orgs</div>
+        </div>
+        <div>
+          <div class="stat-num">14</div>
+          <div class="stat-label">Active certifications</div>
+        </div>
+        <div>
+          <div class="stat-num">3</div>
+          <div class="stat-label">Roles, one platform</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="schema" aria-hidden="true">
+      <svg viewBox="0 0 420 440">
+        <!-- connecting lines from hub to three nodes -->
+        <path class="schema-line-active" d="M210,220 C160,220 130,150 90,100" />
+        <path class="schema-line-active" d="M210,220 C270,220 320,150 350,95" />
+        <path class="schema-line-active" d="M210,220 C210,280 210,330 210,375" />
+
+        <!-- small field ticks along lines -->
+        <circle cx="150" cy="165" r="2.5" fill="#5eead4" opacity="0.6"/>
+        <circle cx="285" cy="160" r="2.5" fill="#5eead4" opacity="0.6"/>
+        <circle cx="210" cy="300" r="2.5" fill="#5eead4" opacity="0.6"/>
+
+        <!-- hub -->
+        <g class="node-glow">
+          <rect x="150" y="192" width="120" height="56" rx="4" fill="#0f1b30" stroke="#5eead4" stroke-width="1.6"/>
+        </g>
+        <text x="210" y="216" text-anchor="middle" class="schema-hub-label">Enterprise</text>
+        <text x="210" y="234" text-anchor="middle" class="schema-hub-label">Salesforce Org</text>
+
+        <!-- node: BA -->
+        <g class="pulse">
+          <rect x="42" y="58" width="112" height="52" rx="3" fill="#122140" stroke="#26385e" stroke-width="1.2"/>
+        </g>
+        <text x="98" y="80" text-anchor="middle" class="schema-node-label">Business</text>
+        <text x="98" y="96" text-anchor="middle" class="schema-node-label">Analyst</text>
+        <text x="98" y="120" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#5c6e8c">REQUIREMENTS · BRD</text>
+
+        <!-- node: QA -->
+        <g class="pulse" style="animation-delay:1.1s">
+          <rect x="290" y="54" width="112" height="52" rx="3" fill="#122140" stroke="#26385e" stroke-width="1.2"/>
+        </g>
+        <text x="346" y="76" text-anchor="middle" class="schema-node-label">QA</text>
+        <text x="346" y="92" text-anchor="middle" class="schema-node-label">Lead</text>
+        <text x="346" y="116" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#5c6e8c">TEST PLANS · DEFECTS</text>
+
+        <!-- node: Admin -->
+        <g class="pulse" style="animation-delay:2.2s">
+          <rect x="154" y="378" width="112" height="52" rx="3" fill="#122140" stroke="#26385e" stroke-width="1.2"/>
+        </g>
+        <text x="210" y="400" text-anchor="middle" class="schema-node-label">Salesforce</text>
+        <text x="210" y="416" text-anchor="middle" class="schema-node-label">Admin</text>
+        <text x="98" y="464" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#5c6e8c"></text>
+        <text x="210" y="447" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#5c6e8c">SECURITY · AUTOMATION</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="practice">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <span class="sec-tag">// One person, three lenses</span>
+        <h2 class="sec-title">How I work the platform</h2>
+      </div>
+      <p class="sec-sub">Same org, same delivery cycle — viewed through whichever role the project needs.</p>
+    </div>
+
+    <div class="reveal">
+      <div class="tabs" role="tablist" aria-label="Role view">
+        <button class="tab active" role="tab" aria-selected="true" data-role="ba">Business Analyst</button>
+        <button class="tab" role="tab" aria-selected="false" data-role="qa">QA Lead</button>
+        <button class="tab" role="tab" aria-selected="false" data-role="admin">Salesforce Admin</button>
+      </div>
+
+      <div class="role-panel active" id="panel-ba" data-schema="ROLE.BA">
+        <h3>Business Analyst</h3>
+        <div class="role-sub">Requirements → process → delivery</div>
+        <ul class="role-list">
+          <li><strong>Led BA efforts</strong> alongside Scrum responsibilities, holding quality standards through the full development cycle.</li>
+          <li><strong>Ran backlog management</strong> and requirement gathering, turning stakeholder input into clean user stories.</li>
+          <li><strong>Wrote BRDs and process flows</strong> that carried both business intent and QA acceptance criteria.</li>
+          <li><strong>Managed multiple Scrum teams</strong>, tracking velocity, sprint progress, and delivery timelines.</li>
+          <li><strong>Coordinated dev and QA</strong> to define acceptance criteria and close coverage gaps.</li>
+          <li><strong>Took a product to Salesforce AppExchange</strong>, working cross-functionally from build to listing.</li>
+        </ul>
+      </div>
+
+      <div class="role-panel" id="panel-qa" data-schema="ROLE.QA">
+        <h3>QA Lead</h3>
+        <div class="role-sub">Test strategy → execution → defect resolution</div>
+        <ul class="role-list">
+          <li><strong>Directed test planning</strong>, writing and executing test plans, cases, and scripts against real acceptance criteria.</li>
+          <li><strong>Ran defect triage</strong>, prioritizing fixes to protect both quality and delivery dates.</li>
+          <li><strong>Reported QA metrics</strong> — coverage, defect rates, product quality — directly to stakeholders.</li>
+          <li><strong>Built QA into the Scrum framework</strong> rather than bolting it on at the end.</li>
+          <li><strong>Validated Tableau and SSRS reporting</strong> against backend data warehouse sources.</li>
+          <li><strong>Covered API and accessibility testing</strong> with Postman/RESTer and WCAG/WAVE.</li>
+        </ul>
+      </div>
+
+      <div class="role-panel" id="panel-admin" data-schema="ROLE.ADMIN">
+        <h3>Salesforce Admin</h3>
+        <div class="role-sub">Governance → configuration → automation</div>
+        <ul class="role-list">
+          <li><strong>Owns platform governance</strong> as primary system owner — configuration, roadmap, and long-term architecture.</li>
+          <li><strong>Builds automation</strong> with record-triggered, scheduled, and screen Flows.</li>
+          <li><strong>Manages access end to end</strong>: roles, profiles, permission sets, OWD, and sharing rules for large teams.</li>
+          <li><strong>Runs release management</strong>: sandbox strategy, UAT, and deployments through Copado and Git-based CI/CD.</li>
+          <li><strong>Leads data operations</strong> — large-scale import/export via Data Loader and Workbench, with governance for deduplication and archival.</li>
+          <li><strong>Mentors junior admins and analysts</strong>, and sets documentation standards for the team.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="experience">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <span class="sec-tag">// Work history</span>
+        <h2 class="sec-title">Experience</h2>
+      </div>
+      <p class="sec-sub">Two firms, one continuous thread through enterprise Salesforce delivery.</p>
+    </div>
+
+    <div class="timeline reveal">
+      <div class="tl-item">
+        <span class="tl-dot"></span>
+        <div class="tl-date">APRIL 2022 — PRESENT</div>
+        <div class="tl-role">Business Analyst / QA Lead / Salesforce Admin</div>
+        <div class="tl-org">Solunus Technologies Pvt. Ltd.</div>
+        <div class="tl-clients">Client engagement — Daikin Managed Services</div>
+        <div class="tl-body">
+          <ul>
+            <li>Serve as primary Salesforce system owner: governance, configuration, and platform roadmap.</li>
+            <li>Lead design discussions for scalable, secure, high-performance Salesforce solutions.</li>
+            <li>Took a product from build to a successful Salesforce AppExchange listing.</li>
+            <li>Run Scrum across multiple teams — sprint execution, velocity, and delivery quality.</li>
+            <li>Write BRDs and process flows that carry both business and QA acceptance criteria.</li>
+            <li>Lead QA teams through test plan, test case, and test script creation.</li>
+            <li>Manage sandbox strategy, UAT, and deployments via Copado and Git-based CI/CD.</li>
+            <li>Maintain roles, profiles, permission sets, and sharing rules for large teams.</li>
+            <li>Facilitate defect triage meetings and report QA metrics to stakeholders.</li>
+            <li>Mentor junior admins, analysts, and support engineers.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <span class="tl-dot"></span>
+        <div class="tl-date">JULY 2016 — APRIL 2022</div>
+        <div class="tl-role">Engineer → Senior Engineer</div>
+        <div class="tl-org">Cigniti Technologies Ltd.</div>
+        <div class="tl-clients">Clients — Best Western International, Ford Foundation, Pollard Banknote, Overhead Door Controller Ltd.</div>
+        <div class="tl-body">
+          <ul>
+            <li>Analyzed functional and business requirements against project objectives.</li>
+            <li>Designed test scenarios and cases from client-provided use cases; ran regression and defect validation.</li>
+            <li>Built Flow automation — record-triggered, scheduled, and screen flows.</li>
+            <li>Created and maintained custom objects, fields, page layouts, record types, and apps.</li>
+            <li>Managed sharing rules, OWD, field-level security, and permission set groups.</li>
+            <li>Performed API testing with RESTer and accessibility testing with WCAG/WAVE.</li>
+            <li>Validated SSRS and Tableau reports for accuracy against backend eDW data.</li>
+            <li>Tracked defects for Salesforce CPQ, Fluxx, and Ford Foundation's Grant Management System.</li>
+            <li>Trained new team members on application functionality and testing process.</li>
+            <li>Provided Salesforce training and support directly to end users.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="certifications">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <span class="sec-tag">// Verified credentials</span>
+        <h2 class="sec-title">Certifications</h2>
+      </div>
+      <p class="sec-sub">14 active certifications across the Salesforce, Copado, and QA ecosystems.</p>
+    </div>
+
+    <div class="cert-grid reveal">
+      <div class="cert"><span class="cert-tick"></span><div class="cert-name">Salesforce Certified Administrator</div><div class="cert-id">22648897</div></div>
+      <div class="cert"><span class="cert-tick"></span><div class="cert-name">Salesforce Certified Platform Developer I</div><div class="cert-id">22922378</div></div>
+      <div class="cert"><span class="cert-tick"></span><div class="cert-name">Salesforce Certified Platform Developer II</div><div class="cert-id">7699461</div></div>
+      <div class="cert"><span class="cert-tick"></span><div class="cert-name">Salesforce Certified CPQ Specialist</div><div class="cert-id">2709181</div></div>
+      <div class="cert"><span class="cert-tick"></span><div class="cert-name">Salesforce Certified Agentforce Specialist</div><div class="cert-id">7323178</div></div>
+      <div class="cert"><span class="cert-tick"></span><div class="cert-name">Salesforce Certified Sales Cloud</div><div class="cert-id">7422873</div></div>
+      <div class="cert"><span class="cert-tick"></span><div class="cert-name">Salesforce Certified Revenue Cloud</div><div class="cert-id">7715406</div></div>
+      <div class="cert"><span class="cert-tick"></span><div class="cert-name">Salesforce Certified Data Cloud</div><div class="cert-id">5712572</div></div>
+      <div class="cert"><span class="cert-tick"></span><div class="cert-name">Salesforce Certified AI Associate</div><div class="cert-id">5340461</div></div>
+      <div class="cert"><span class="cert-tick"></span><div class="cert-name">Salesforce Certified Associate</div><div class="cert-id">3362925</div></div>
+      <div class="cert"><span class="cert-tick"></span><div class="cert-name">Copado AI</div><div class="cert-id">068381</div></div>
+      <div class="cert"><span class="cert-tick"></span><div class="cert-name">Copado Essentials+</div><div class="cert-id">068482</div></div>
+      <div class="cert"><span class="cert-tick"></span><div class="cert-name">Professional Scrum Master I</div><div class="cert-id">999200</div></div>
+      <div class="cert"><span class="cert-tick"></span><div class="cert-name">ISTQB Foundation Level (CTFL)</div><div class="cert-id">0336297</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="skills">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <span class="sec-tag">// Toolset</span>
+        <h2 class="sec-title">Technical skills</h2>
+      </div>
+      <p class="sec-sub">Grouped the way they show up in a delivery cycle — build, secure, automate, verify.</p>
+    </div>
+
+    <div class="skill-grid reveal">
+      <div class="skill-row">
+        <div class="skill-cat">Salesforce Clouds</div>
+        <div class="skill-tools">Sales Cloud, Service Cloud, Commerce Cloud, Data Cloud, Revenue Cloud, Experience Cloud, CPQ</div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-cat">Development</div>
+        <div class="skill-tools">Apex, SOQL, SOSL, Lightning Pages &amp; Components</div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-cat">Automation</div>
+        <div class="skill-tools">Lightning Flow, Process Builder, Approval Processes, Assignment Rules</div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-cat">Sharing &amp; Security</div>
+        <div class="skill-tools">OWD, Profiles, Permission Sets, Sharing Rules, Roles, Queues, Licenses</div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-cat">Data &amp; Reporting</div>
+        <div class="skill-tools">Data Loader, Workbench, Dashboards, Reports, Tableau, SSRS, Excel</div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-cat">QA &amp; Test Tooling</div>
+        <div class="skill-tools">Azure DevOps, Jama, JIRA, Rally, Postman, RESTer, WCAG, WAVE</div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-cat">Release &amp; DevOps</div>
+        <div class="skill-tools">Copado, Git-based CI/CD, Change Sets, Sandbox Management</div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-cat">Agile Delivery</div>
+        <div class="skill-tools">Scrum Master, Sprint Planning, Strategic Planning, Advanced Reporting</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <span class="eyebrow" style="justify-content:center;">// Let's talk</span>
+    <h2>Bring one person who covers all three seats.</h2>
+    <p>Open to Business Analyst, QA Lead, and Salesforce Administrator roles — or one engagement that needs all three.</p>
+    <div class="contact-links">
+      <a class="btn btn-primary" href="mailto:harshitsunkara@gmail.com">harshitsunkara@gmail.com</a>
+      <a class="btn btn-ghost" href="tel:+19727549867">+1 972 754 9867</a>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/in/harshit-sunkara-1b949a140/" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© 2026 Harshit Sunkara · Built as a schema of one Salesforce career.</div>
+</footer>
+
+<script>
+  // role tabs
+  const tabs = document.querySelectorAll('.tab');
+  const panels = document.querySelectorAll('.role-panel');
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => { t.classList.remove('active'); t.setAttribute('aria-selected','false'); });
+      panels.forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      tab.setAttribute('aria-selected','true');
+      document.getElementById('panel-' + tab.dataset.role).classList.add('active');
+    });
+  });
+
+  // scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:0.12});
+  revealEls.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
